@@ -1,8 +1,12 @@
 {
   "name": "webchimborazo",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Página web interactiva sobre el volcán Chimborazo, con modo día y noche, animaciones y una línea de tiempo de su historia.",
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

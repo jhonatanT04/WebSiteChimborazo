@@ -1,35 +1,50 @@
-# React + TypeScript + Vite
+# Chimborazo · El punto más cercano al sol
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Página web interactiva sobre el volcán Chimborazo, el punto de la Tierra más alejado de su centro.
 
-Currently, two official plugins are available:
+- **Portada en capas**: cielo, título y volcán superpuestos, con el título por detrás de la cumbre.
+- **Modo día y noche**: al cambiar a noche, la oscuridad entra de izquierda a derecha y cruzan estrellas fugaces.
+- **Historia**: una línea de tiempo desde el Taita Chimborazo de la cultura puruhá hasta la medición con GPS de 2016.
+- **Adaptable a celular** y con animaciones que respetan la opción de reducir movimiento.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Hecha con React, TypeScript y Vite.
 
-## React Compiler
+## Ejecutar en tu computadora
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Necesitas Node.js 22.12 o superior.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Abre http://localhost:5173.
+
+## Comandos
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con recarga automática |
+| `npm run build` | Revisa los tipos y genera la versión de producción en `dist/` |
+| `npm run preview` | Sirve la versión de producción para probarla |
+| `npm run lint` | Revisa el código con Oxlint |
+
+## Desplegar en Vercel
+
+1. En [vercel.com/new](https://vercel.com/new), importa el repositorio de GitHub.
+2. Vercel detecta Vite solo; la configuración ya está en `vercel.json`. Deja la carpeta raíz como está.
+3. Pulsa **Deploy**.
+
+Cada vez que subas cambios a la rama `main`, Vercel vuelve a desplegar la página.
+
+## Estructura
+
+```
+src/
+  App.tsx              Portada, barra de navegación y modo día/noche
+  EstrellasFugaces.tsx Ráfaga de estrellas al llegar la noche
+  Historia.tsx         Sección de historia con la línea de tiempo
+  index.css            Colores (OKLCH) de cada modo y fuentes
+  assets/              Fotos de la portada en WebP
+public/                Ícono, imagen para compartir el enlace
+```
