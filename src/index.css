@@ -1,0 +1,48 @@
+/* Colores en OKLCH. Cada modo usa un solo tono (hue) tomado de su foto:
+   día = azul del cielo (256), noche = violeta del cielo estrellado (286). */
+:root {
+  --titulo: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --sans: 'Geist Variable', 'Geist', system-ui, sans-serif;
+
+  /* Modo día */
+  --texto: oklch(0.985 0.006 256);
+  --sobre-texto: oklch(0.282 0.04 256);
+  --texto-suave: oklch(0.84 0.03 256);
+  --borde: oklch(0.985 0.006 256 / 0.35);
+  --cristal: oklch(0.985 0.006 256 / 0.12);
+  --cristal-hover: oklch(0.985 0.006 256 / 0.24);
+  --cristal-solido: oklch(0.4 0.06 256);
+  --barra-fondo: oklch(0.282 0.04 256 / 0.72);
+  --velo-fuerte: oklch(0.277 0.062 256 / 0.45);
+  --fondo: oklch(0.282 0.04 256);
+  --titulo-opacidad: 0.95;
+  --estrella: oklch(0.97 0.02 286);
+
+  font-family: var(--sans);
+  color-scheme: dark;
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-modo='noche'] {
+  --texto: oklch(0.943 0.03 286);
+  --sobre-texto: oklch(0.197 0.051 286);
+  --texto-suave: oklch(0.8 0.04 286);
+  --borde: oklch(0.896 0.055 286 / 0.25);
+  --cristal: oklch(0.832 0.091 286 / 0.08);
+  --cristal-hover: oklch(0.832 0.091 286 / 0.18);
+  --cristal-solido: oklch(0.26 0.06 286);
+  --barra-fondo: oklch(0.165 0.041 286 / 0.72);
+  --velo-fuerte: oklch(0.143 0.047 286 / 0.6);
+  --fondo: oklch(0.165 0.041 286);
+  --titulo-opacidad: 0.85;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

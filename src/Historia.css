@@ -1,0 +1,143 @@
+/* Historia: a la izquierda el título y las cifras quedan fijos mientras
+   a la derecha se recorre la línea de tiempo. En celular va todo en una columna. */
+.historia {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(80px, 12vw, 160px) clamp(20px, 5vw, 64px);
+  color: var(--texto);
+  /* La barra fija mide 72px: así el título no queda debajo al saltar desde el menú */
+  scroll-margin-top: 72px;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.historia-intro {
+  align-self: start;
+  position: sticky;
+  top: 120px;
+
+  @media (max-width: 860px) {
+    position: static;
+  }
+
+  h2 {
+    font-family: var(--titulo);
+    font-weight: 800;
+    font-size: clamp(36px, 4.4vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  > p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--texto-suave);
+    max-width: 42ch;
+    margin: 20px 0 0;
+    text-wrap: pretty;
+  }
+}
+
+/* Las cifras que antes estaban en la portada */
+.cifras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 48px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--borde);
+
+  dt {
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: clamp(28px, 3vw, 40px);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+}
+
+/* ---------- Línea de tiempo ---------- */
+.linea {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 32px;
+  border-left: 1px solid var(--borde);
+  display: grid;
+  gap: clamp(48px, 6vw, 72px);
+}
+
+.hito {
+  position: relative;
+  max-width: 56ch;
+
+  /* Marca de cada año sobre la línea */
+  &::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 9px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--fondo);
+    border: 1px solid var(--texto);
+  }
+
+  h3 {
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 8px 0 10px;
+  }
+
+  p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--texto-suave);
+    margin: 0;
+    text-wrap: pretty;
+  }
+}
+
+.cuando {
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-suave);
+}
+
+/* Cada año aparece al entrar en pantalla (solo en navegadores que lo soportan;
+   en los demás simplemente se ve, sin animación) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hito {
+      animation: revelar-hito linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+}
+
+@keyframes revelar-hito {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
