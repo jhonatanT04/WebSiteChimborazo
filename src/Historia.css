@@ -1,4 +1,4 @@
-/* Historia: a la izquierda el título queda fijo mientras
+/* Historia: a la izquierda el título y las cifras quedan fijos mientras
    a la derecha se recorre la línea de tiempo. En celular va todo en una columna. */
 .historia {
   display: grid;
@@ -42,6 +42,31 @@
     max-width: 42ch;
     margin: 20px 0 0;
     text-wrap: pretty;
+  }
+}
+
+/* Las cifras que antes estaban en la portada */
+.cifras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 48px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--borde);
+
+  dt {
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: clamp(28px, 3vw, 40px);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--texto-suave);
   }
 }
 
