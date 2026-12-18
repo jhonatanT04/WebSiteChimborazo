@@ -4,6 +4,7 @@ import fondoDia from './assets/fondo-dia.webp'
 import fondoNoche from './assets/fondo-noche.webp'
 import volcan from './assets/volcan.webp'
 import EstrellasFugaces from './EstrellasFugaces'
+import Ascenso from './Ascenso'
 import Historia from './Historia'
 import './App.css'
 
@@ -82,9 +83,12 @@ function App() {
         </button>
       </nav>
 
+      {/* La portada queda fija y se funde con el acercamiento al volcán que va debajo */}
+      <div className="inicio">
+      {/* Cuando esta franja sale de la pantalla, aparece la barra */}
+      <div ref={centinela} className="centinela" aria-hidden="true" />
+
       <header className="portada">
-        {/* Cuando esta franja sale de la pantalla, aparece la barra */}
-        <div ref={centinela} className="centinela" aria-hidden="true" />
 
         {/* El día siempre está debajo; la noche entra encima con un barrido de izquierda a derecha */}
         <img src={fondoDia} alt="" className="capa fondo" fetchPriority="high" />
@@ -113,7 +117,7 @@ function App() {
             empieza mucho antes de los mapas.
           </p>
           <div className="acciones">
-            <a href="#historia" className="boton primario">
+            <a href="#ascenso" className="boton primario">
               Explorar el volcán
             </a>
             <a href="#visita" className="boton secundario">
@@ -122,6 +126,9 @@ function App() {
           </div>
         </div>
       </header>
+
+      <Ascenso />
+      </div>
 
       <main>
         <Historia />

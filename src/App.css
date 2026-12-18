@@ -482,3 +482,41 @@
     display: none;
   }
 }
+
+/* ---------- Paso de la portada al acercamiento ----------
+   La portada queda fija encima del video. Con la primera pantalla de scroll
+   (--entrada de 0 a 1, lo pone Ascenso.tsx) el texto se va, el volcán se
+   acerca y toda la portada se desvanece sobre el primer fotograma. */
+.inicio {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portada {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    opacity: calc(1 - clamp(0, (var(--entrada, 0) - 0.3) / 0.7, 1));
+  }
+
+  .contenido {
+    opacity: clamp(0, 1 - var(--entrada, 0) * 2.6, 1);
+    translate: 0 calc(var(--entrada, 0) * -48px);
+  }
+
+  .volcan {
+    transform-origin: 50% 40%;
+    scale: calc(1 + var(--entrada, 0) * 0.45);
+  }
+
+  /* El título se va antes que el volcán para que no quede gris a medio fundir */
+  .titulo-gigante {
+    translate: 0 calc(var(--entrada, 0) * -6svh);
+    filter: opacity(clamp(0, 1 - var(--entrada, 0) * 1.8, 1));
+  }
+
+  /* Ya desvanecida, que no se pueda enfocar ni tocar nada de la portada */
+  :root[data-portada-oculta] .portada {
+    visibility: hidden;
+  }
+}

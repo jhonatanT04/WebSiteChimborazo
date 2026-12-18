@@ -54,16 +54,6 @@ export default function Historia() {
           Sagrado para los Andes, medido por científicos y escalado por
           viajeros. Estas son algunas de sus historias.
         </p>
-        <dl className="cifras">
-          <div>
-            <dt>6.263 m</dt>
-            <dd>sobre el nivel del mar</dd>
-          </div>
-          <div>
-            <dt>6.384 km</dt>
-            <dd>desde el centro de la Tierra, más que el Everest</dd>
-          </div>
-        </dl>
       </div>
 
       <ol className="linea">
